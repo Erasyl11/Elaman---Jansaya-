@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еламан & Жансая — Үйлену Тойы</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-clean: #ffffff;          
+            --bg-card: #f7faf6;            
+            --green-primary: #194d33;     
+            --green-border: #236c47;      
+            --gold-linear: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-solid: #b38728;
+            --shadow-premium: 0 15px 35px rgba(25, 77, 51, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-clean);
+            color: var(--green-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            border: 12px solid var(--green-border);
+            min-height: 100vh;
+        }
+
+        .gold-text {
+            background: var(--gold-linear);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .fade-in-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. БАСҚЫ БЕТ */
+        header {
+            position: relative;
+            height: 95vh;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.25)), url('w.jpg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--green-border);
+        }
+
+        /* Орталық ақ премиум блок */
+        .hero-card {
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            max-width: 650px;
+            width: 95%;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .kazakh-sticker-top {
+            margin-bottom: 20px;
+            width: 85px;
+            display: inline-block;
+        }
+
+        .header-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.8rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            white-space: nowrap; /* Үлкен экранда бір сызықта ұстайды */
+        }
+
+        .header-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--green-primary);
+            font-weight: 700;
+            border-top: 1px solid rgba(25, 77, 51, 0.15);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* ЭСТЕТИКАЛЫҚ СУРЕТ РАМКАСЫ */
+        .wedding-frame {
+            width: 92%;
+            max-width: 460px;
+            margin: 45px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 6px solid #ffffff;
+            box-shadow: var(--shadow-premium);
+            outline: 3px solid var(--green-border);
+            background-color: #f0f4f1;
+        }
+
+        .wedding-frame img {
+            width: 100%;
+            height: 500px;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .wedding-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        /* 2. ШАҚЫРУ МӘТІНІ МЕН ТАҚПАК */
+        .invitation-section {
+            padding: 80px 20px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .invitation-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        .poem-box {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            line-height: 2;
+            color: #222222;
+            margin-bottom: 45px;
+            padding: 0 15px;
+            font-weight: 500;
+        }
+
+        .poem-line {
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .poem-separator {
+            font-size: 1.3rem;
+            color: var(--gold-solid);
+            margin: 20px 0;
+            display: block;
+        }
+
+        /* 3. ТОЙ МЕКЕНЖАЙЫ МЕН УАҚЫТЫ */
+        .details-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--bg-card);
+            border-top: 3px solid var(--green-border);
+            border-bottom: 3px solid var(--green-border);
+        }
+
+        .details-box {
+            max-width: 540px;
+            margin: 0 auto 45px auto;
+            padding: 50px 30px;
+            border-radius: 24px;
+            background-color: #ffffff;
+            border: 3px solid var(--green-border);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .date-box {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            margin-top: 15px;
+        }
+
+        .restaurant-box p {
+            color: #444444;
+            margin-top: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* 4. FOOTER */
+        footer {
+            background-color: #ffffff;
+            padding: 60px 20px 40px 20px;
+            text-align: center;
+        }
+
+        .rsvp-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 40px;
+            background-color: var(--green-primary);
+            border-radius: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 20px rgba(25, 77, 51, 0.2);
+            transition: all 0.3s;
+        }
+
+        .phone-link:hover {
+            transform: translateY(-3px);
+            background-color: var(--green-border);
+            box-shadow: 0 15px 25px rgba(25, 77, 51, 0.3);
+        }
+
+        .developer-credits {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888888;
+            border-top: 1px solid #eeeeee;
+            padding-top: 30px;
+        }
+
+        .developer-credits span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--gold-solid);
+            text-transform: none;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ТЕЛЕФОНДАР МЕН ПЛАНШЕТТЕРГЕ АРНАЛҒАН ЖӨНДЕУЛЕР */
+        @media (max-width: 768px) {
+            body { border: 8px solid var(--green-border); }
+            .hero-card { padding: 35px 20px; border-radius: 20px; }
+            
+            /* Есімдер сыртқа шығып кетпеуі үшін осы жері жөнделді */
+            .header-title { 
+                font-size: 3rem; 
+                white-space: normal; /* Мәтін сыймаса, төменгі жолға әдемі түседі */
+                word-wrap: break-word;
+                display: block;
+            } 
+            
+            .header-subtitle { font-size: 1.1rem; letter-spacing: 3px; }
+            .invitation-section h2 { font-size: 2rem; }
+            .poem-box { font-size: 1.15rem; line-height: 1.8; }
+            .date-box { font-size: 3.2rem; }
+            .restaurant-box h3 { font-size: 1.9rem; }
+            .wedding-frame img { height: 400px; }
+        }
+
+        @media (max-width: 480px) {
+            .header-title { font-size: 2.5rem; } /* Өте кішкентай экрандарға арналған қаріп өлшемі */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-card">
+            <svg class="kazakh-sticker-top" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 0C40 15 20 15 10 25C0 35 15 45 30 35C40 30 45 40 50 50C55 40 60 30 70 35C85 45 100 35 90 25C80 15 60 15 50 0Z" fill="#b38728"/>
+            </svg>
+            
+            <h1 class="header-title gold-text">Еламан & Жансая</h1>
+            <p class="header-subtitle">Үйлену тойына шақыру</p>
+        </div>
+    </header>
+
+    <section class="invitation-section">
+        <div class="fade-in-scroll">
+            <h2>Құрметті қонақтар!</h2>
+            
+            <div class="poem-box">
+                <span class="poem-line">Екі жүрек тоғысты бақ бағында,</span>
+                <span class="poem-line">Жаратқанның нұр құйған шақ шағында.</span>
+                <span class="poem-line">Отау тігіп, босаға бекітпекші,</span>
+                <span class="poem-line">Өмірдің ең аяулы соқпағында.</span>
+                
+                <span class="poem-separator"><i class="fa-solid fa-infinity"></i></span>
+                
+                <span class="poem-line">Еламан мен Жансая қол ұстасып,</span>
+                <span class="poem-line">Үлкен өмір жолына қадам басты.</span>
+                <span class="poem-line">Ақ батамен демеу боп қайтыңыздар,</span>
+                <span class="poem-line">Бөлісіп бізбен бірге бұл қуанышты!</span>
+            </div>
+        </div>
+
+        <div class="wedding-frame fade-in-scroll">
+            <img src="w2.jpg" alt="Үйлену тойының жүзіктері мен гүлдері">
+        </div>
+    </section>
+
+    <section class="details-section">
+        <div class="details-box fade-in-scroll">
+            <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--green-primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 5px;">Той күні</p>
+            <div class="date-box gold-text">06.20</div>
+            
+            <hr style="width: 35%; margin: 20px auto; border: 0; border-top: 2px solid var(--green-border);">
+            
+            <div class="restaurant-box">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--green-primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 5px;">Тойхана</p>
+                <h3>«Ақ Орда»</h3>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--gold-solid); margin-right: 6px;"></i> Баян—Өлгий</p>
+            </div>
+        </div>
+
+        <div class="wedding-frame fade-in-scroll">
+            <img src="w3.jpg" alt="Қол ұстасқан қос ғашық">
+        </div>
+    </section>
+
+    <footer>
+        <div class="fade-in-scroll">
+            <h4 class="rsvp-title">Тапсырыс беру үшін:</h4>
+            <a href="tel:88479812" class="phone-link">
+                <i class="fa-solid fa-phone"></i> 88479812
+            </a>
+        </div>
+
+        <div class="developer-credits">
+            made by <span>Erasyl</span>
+        </div>
+    </footer>
+
+    <script>
+        const fadeElements = document.querySelectorAll('.fade-in-scroll');
+
+        const handleScroll = () => {
+            fadeElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('DOMContentLoaded', handleScroll);
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
